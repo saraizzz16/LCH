@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12343b">
+  <title>危化品出入库登记</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div>
+        <h1>危化品出入库登记</h1>
+        <p>多人共享登记与库存</p>
+      </div>
+      <button class="share-button" id="shareButton" type="button">分享</button>
+    </header>
+
+    <nav class="tabs" aria-label="页面切换">
+      <button class="tab active" type="button" data-tab="form">登记</button>
+      <button class="tab" type="button" data-tab="records">记录</button>
+      <button class="tab" type="button" data-tab="stock">库存</button>
+    </nav>
+
+    <section class="panel active" id="formPanel">
+      <div class="segmented" aria-label="出入库类型">
+        <button class="segment selected" type="button" data-flow="入库">入库</button>
+        <button class="segment" type="button" data-flow="出库">出库</button>
+        <button class="segment" type="button" data-flow="销毁">销毁</button>
+      </div>
+
+      <form id="recordForm" autocomplete="off">
+        <h2>基本信息</h2>
+        <label class="field required">
+          <span>危化品名称</span>
+          <input name="chemicalName" placeholder="如：乙醇、盐酸">
+        </label>
+        <label class="field">
+          <span>CAS 号</span>
+          <input name="casNo" placeholder="64-17-5">
+        </label>
+
+        <h2>数量与仓储</h2>
+        <div class="grid">
+          <label class="field required">
+            <span>数量</span>
+            <input name="quantity" type="number" min="0" step="0.001" inputmode="decimal" placeholder="0">
+          </label>
+          <label class="field required">
+            <span>单位</span>
+            <select name="unit">
+              <option>kg</option>
+              <option>g</option>
+              <option>L</option>
+              <option>mL</option>
+              <option>瓶</option>
+              <option>桶</option>
+              <option>箱</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid">
+          <label class="field">
+            <span>包装规格</span>
+            <input name="packageSpec" placeholder="25kg/桶">
+          </label>
+          <label class="field">
+            <span>批号</span>
+            <input name="batchNo" placeholder="批次编号">
+          </label>
+        </div>
+        <div class="grid">
+          <label class="field">
+            <span>仓库</span>
+            <input name="warehouse" placeholder="一号危化品库">
+          </label>
+          <label class="field">
+            <span>库位</span>
+            <input name="location" placeholder="A-01">
+          </label>
+        </div>
+
+        <h2>流转信息</h2>
+        <label class="field">
+          <span id="counterpartyLabel">供应商</span>
+          <input name="counterparty" id="counterpartyInput" placeholder="供应商名称">
+        </label>
+        <div class="grid">
+          <label class="field required">
+            <span>经办人</span>
+            <input name="handler" placeholder="姓名">
+          </label>
+          <label class="field">
+            <span>复核人</span>
+            <input name="reviewer" placeholder="姓名">
+          </label>
+        </div>
+        <label class="field">
+          <span>车牌号</span>
+          <input name="vehicleNo" placeholder="运输车辆车牌">
+        </label>
+        <label class="field">
+          <span>备注</span>
+          <textarea name="remark" maxlength="200" placeholder="用途、异常情况、随货资料等"></textarea>
+        </label>
+
+        <button class="primary" type="submit">保存登记</button>
+      </form>
+    </section>
+
+    <section class="panel" id="recordsPanel">
+      <div class="toolbar">
+        <div>
+          <div id="recordCount">共 0 条</div>
+          <div class="sync-status" id="syncStatus" data-state="syncing">正在同步...</div>
+        </div>
+        <div class="toolbar-actions">
+          <button class="secondary action-button" id="exportButton" type="button">导出台账</button>
+          <button class="refresh-button" id="refreshButton" type="button" title="刷新共享记录">刷新</button>
+        </div>
+      </div>
+      <div id="recordsList"></div>
+    </section>
+
+    <section class="panel" id="stockPanel">
+      <div class="warning-summary" id="warningSummary" hidden></div>
+      <div id="stockList"></div>
+    </section>
+  </main>
+
+  <div class="share-panel" id="sharePanel" hidden>
+    <div class="share-card">
+      <div class="share-title">微信分享</div>
+      <div class="share-text">点右上角菜单发送给朋友。大家通过同一链接填写的数据会自动汇总。</div>
+      <div class="share-actions">
+        <button class="secondary" id="copyButton" type="button">复制链接</button>
+        <button class="primary compact" id="closeSharePanel" type="button">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

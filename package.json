@@ -1,0 +1,10 @@
+{
+  "name": "hazmat-shared-register",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "latest",
+    "docx": "9.6.1"
+  }
+}
